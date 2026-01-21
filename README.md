@@ -34,3 +34,34 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## PostHog setup (manual)
+
+1. Install the PostHog client if you haven't already:
+
+```bash
+npm install posthog-js
+```
+
+2. Add environment variables to a `.env` file at the project root:
+
+```
+NEXT_PUBLIC_POSTHOG_API_KEY=your_posthog_api_key_here
+NEXT_PUBLIC_POSTHOG_HOST=https://app.posthog.com
+```
+
+3. The project includes a small client initializer at `lib/posthog.ts` and a `PostHogProvider` that initializes PostHog on the client. The provider is mounted in `app/layout.tsx` so events will be available in client components.
+
+4. To track custom events, import `capture` from `lib/posthog` and call it, e.g.:
+
+```tsx
+import { capture } from "lib/posthog";
+capture("button_clicked", { label: "Explore" });
+```
+
+5. Run the app and verify events appear in your PostHog project:
+
+```bash
+npm run dev
+# open http://localhost:3000 and click the instrumented button
+```
