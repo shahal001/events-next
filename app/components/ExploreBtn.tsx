@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { capture } from "../../lib/posthog";
 
 const ExploreBtn = () => {
   return (
@@ -7,7 +8,10 @@ const ExploreBtn = () => {
       <a
         href="#events"
         className="inline-flex items-center px-4 py-2 text-white"
-        onClick={() => console.log("button clicked")}
+        onClick={() => {
+          console.log("button clicked");
+          capture("explore_clicked", { location: "hero" });
+        }}
       >
         Events
         <Image

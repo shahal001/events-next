@@ -3,6 +3,7 @@ import { Schibsted_Grotesk, Martian_Mono } from "next/font/google";
 import "./globals.css";
 import LightRays from "./components/LightRays";
 import Navbar from "./components/Navbar";
+import PostHogProvider from "./components/PostHogProvider";
 
 const schibstedGrotesk = Schibsted_Grotesk({
   variable: "--font-schibsted-grotesk",
@@ -44,7 +45,9 @@ export default function RootLayout({
             className="custom-rays"
           />
         </div>
-        <main>{children}</main>
+        <main>
+          <PostHogProvider>{children}</PostHogProvider>
+        </main>
       </body>
     </html>
   );
